@@ -2,11 +2,7 @@ select*from netflix;
 1).How many total records are present in the Netflix dataset?
 select count(*) from netflix;
 2).How many movies and TV shows are present?
-//select count(*) from netflix
-where type like 'Movie';
-//select count(*) from netflix
-where type like 'Show';
-//select type,count(*) from netflix
+select type,count(*) from netflix
 group by type;
 3).What are unique title available in dataset?
 select Distinct(title) from netflix;
@@ -25,6 +21,7 @@ select* from netflix
 where type like 'Show' and  release_year<2010;
 8).What are the top 10 titles with the highest imdb scores?
 select title,imdb_score,dense_rank() over(order by imdb_score desc) from netflix
+ORDER BY imdb_score desc
 limit 10;
 9).How many title are release each year,separated by content type?
 select release_year ,type,count(*) as total  from netflix
