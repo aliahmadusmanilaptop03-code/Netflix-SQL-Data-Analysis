@@ -67,8 +67,6 @@ where rank<=5;
 select title ,imdb_score from netflix
 where imdb_score >(select avg(imdb_score) from netflix) ;
 
-20).Calculate the percentage of movies and tv shows in the dataset?
-
 
 
 21).Which release year has the highest average imdb score ?
